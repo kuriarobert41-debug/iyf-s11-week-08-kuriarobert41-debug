@@ -1,18 +1,26 @@
 function Input({
-  type = "text",
+  label,
   name,
   value,
   onChange,
-  placeholder
+  type = "text",
+  placeholder = "",
+  required = false,
 }) {
   return (
-    <input
-      type={type}
-      name={name}
-      value={value}
-      onChange={onChange}
-      placeholder={placeholder}
-    />
+    <div className="input-group">
+      {label && <label htmlFor={name}>{label}</label>}
+
+      <input
+        id={name}
+        name={name}
+        type={type}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder}
+        required={required}
+      />
+    </div>
   );
 }
 
