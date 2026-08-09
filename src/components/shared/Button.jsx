@@ -1,20 +1,23 @@
 function Button({
-    text = "Click me",
-    onClick,
-    variant = "primary",
-    size = "medium",
-    disabled = false,
-    loading = false
+  children,
+  text = "Click me",
+  onClick,
+  type = "button",
+  variant = "primary",
+  size = "medium",
+  disabled = false,
+  loading = false,
 }) {
-    return (
-        <button
-            className={`btn btn-${variant} btn-${size}`}
-            onClick={onClick}
-            disabled={disabled || loading}
-        >
-            {loading ? "Loading..." : text}
-        </button>
-    );
+  return (
+    <button
+      type={type}
+      className={`btn btn-${variant} btn-${size}`}
+      onClick={onClick}
+      disabled={disabled || loading}
+    >
+      {loading ? "Loading..." : children || text}
+    </button>
+  );
 }
 
 export default Button;
